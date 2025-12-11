@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Iceberg de crisis creativas (demo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ff;
+      --card-bg: #ffffff;
+      --accent: #8057ff;
+      --accent-soft: #e5ddff;
+      --accent-strong: #5430d6;
+      --text-main: #232130;
+      --text-soft: #5f5a76;
+      --ocean: #b3d6f7;
+      --ocean-deep: #6ca2d6;
+      --radius-lg: 22px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 20px 40px rgba(31, 27, 71, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 12px 40px;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #f0ebff 0, #f5f2ff 40%, #f9f8ff 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 22px 18px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .card {
+        padding: 28px 30px 32px;
+      }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, #f1ebff 0, transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .layout {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .iceberg-column {
+      flex: 0 0 320px;
+      max-width: 360px;
+    }
+
+    .panel-column {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ocean {
+      position: relative;
+      background: linear-gradient(to bottom, #e1f0ff, var(--ocean), var(--ocean-deep));
+      border-radius: 26px;
+      padding: 20px 14px 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(39, 44, 80, 0.18);
+    }
+
+    .ocean::before {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 46%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+    }
+
+    .iceberg {
+      position: relative;
+      width: 100%;
+      max-width: 240px;
+      height: 260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .iceberg-layer {
+      width: 70%;
+      background: #ffffff;
+      border-radius: 30px;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+      margin-bottom: 8px;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .iceberg-layer.top {
+      height: 40px;
+      margin-top: 14px;
+    }
+
+    .iceberg-layer.middle {
+      height: 70px;
+    }
+
+    .iceberg-layer.bottom {
+      height: 100px;
+      margin-bottom: 0;
+    }
+
+    .iceberg-layer-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #b1b0c0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      pointer-events: none;
+    }
+
+    .iceberg-layer.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 16px 28px rgba(66, 40, 165, 0.26);
+      transform: translateY(-2px);
+    }
+
+    .symptom-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .symptom-dot:hover {
+      transform: scale(1.1) translateY(-1px);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .symptom-dot[data-symptom-id="ansiedad"] {
+      background: #ff6b6b;
+      top: 22px;
+      left: 55%;
+    }
+
+    .symptom-dot[data-symptom-id="enojo"] {
+      background: #ffc857;
+      top: 36px;
+      left: 28%;
+    }
+
+    .symptom-dot[data-symptom-id="impaciencia"] {
+      background: #2ec4b6;
+      top: 50px;
+      left: 70%;
+    }
+
+    .map-helper {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 14px 14px 16px;
+      border: 1px solid #ebe7ff;
+      min-height: 260px;
+    }
+
+    @media (min-width: 820px) {
+      .panel {
+        padding: 18px 20px 20px;
+      }
+    }
+
+    .panel-empty {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .panel-empty strong {
+      color: var(--accent-strong);
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+    }
+
+    .panel-text {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin: 4px 0 12px;
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 10px;
+      box-shadow: 0 10px 22px rgba(128, 87, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(128, 87, 255, 0.4);
+      background: var(--accent-strong);
+    }
+
+    .btn-pill.secondary {
+      background: #f3efff;
+      color: var(--accent-strong);
+      box-shadow: none;
+      border: 1px solid #e0d7ff;
+    }
+
+    .btn-pill.secondary:hover {
+      background: #e7ddff;
+    }
+
+    .panel-section {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed #e1ddff;
+    }
+
+    .panel-section h3 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .panel-section ul {
+      padding-left: 18px;
+      margin: 4px 0 8px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .panel-section li + li {
+      margin-top: 2px;
+    }
+
+    .no-data {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .dbt-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #f8f6ff;
+      border: 1px solid #e4ddff;
+    }
+
+    .dbt-box-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--accent-strong);
+    }
+
+    .dbt-step {
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      color: var(--text-soft);
+    }
+
+    .dbt-step strong {
+      color: var(--text-main);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ece7ff;
+      color: var(--accent-strong);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .helper-small {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-inner">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Demo · Iceberg de crisis creativas
+        </div>
+        <h1></h1>
+        <p class="subtitle">
+          Selecciona un punto de dolor, indaguemos en el iceberg creativo
+        </p>
+
+        <div class="layout">
+          <!-- Columna iceberg -->
+          <div class="iceberg-column">
+            <div class="ocean">
+              <div class="iceberg">
+                <div id="iceberg-top" class="iceberg-layer top">
+                  <div class="iceberg-layer-label">Síntomas / puntos de dolor</div>
+                </div>
+                <div id="iceberg-middle" class="iceberg-layer middle">
+                  <div class="iceberg-layer-label">Causas y procesos</div>
+                </div>
+                <div id="iceberg-bottom" class="iceberg-layer bottom">
+                  <div class="iceberg-layer-label">Formas de afrontar / soluciones</div>
+                </div>
+
+                <!-- Puntos de dolor -->
+                <div class="symptom-dot" data-symptom-id="ansiedad" title="Ansiedad"></div>
+                <div class="symptom-dot" data-symptom-id="enojo" title="Enojo"></div>
+                <div class="symptom-dot" data-symptom-id="impaciencia" title="Impaciencia (pocos datos)"></div>
+              </div>
+            </div>
+            <p class="map-helper">
+              Cada círculo representa un síntoma asociado a una crisis de proyecto.<br />
+              Haz clic para recorrer síntoma → causas → soluciones.
+            </p>
+          </div>
+
+          <!-- Columna panel -->
+          <div class="panel-column">
+            <div class="panel">
+              <div id="panel-empty">
+                <p class="panel-empty">
+                  Aquí se mostrará la información asociada a cada síntoma.<br /><br />
+                  Puedes imaginar que esta demo está alimentada por las respuestas reales del formulario:
+                  <strong>al hacer clic en un punto de dolor, se despliega la lectura del iceberg para ese síntoma.</strong>
+                </p>
+              </div>
+
+              <div id="panel-content" class="hidden">
+                <div class="pill-tag">
+                  <span class="pill-dot"></span>
+                  Recorrido interactivo
+                </div>
+                <h2 id="symptom-name">Ansiedad</h2>
+                <p id="symptom-example" class="panel-text">
+                  Ejemplo de texto…
+                </p>
+
+                <button id="btn-see-causes" class="btn-pill">
+                  Lo que varios creativos sienten
+                </button>
+
+                <div id="causes-section" class="panel-section hidden">
+                  <h3>Causas subyacentes más frecuentes</h3>
+                  <ul id="causes-list"></ul>
+                </div>
+
+                <button id="btn-see-solutions" class="btn-pill secondary hidden">
+                  Ver cómo otros lo han enfrentado
+                </button>
+
+                <div id="solutions-section" class="panel-section hidden">
+                  <h3>Cómo lo han afrontado otros equipos</h3>
+                  <ul id="solutions-list"></ul>
+                </div>
+
+                <div id="no-data-section" class="panel-section hidden">
+                  <p class="no-data">
+                    Aún no hay suficientes respuestas para mostrar soluciones tipo de crisis.
+                    Busquemos una solucion juntos
+                  </p>
+                  <div class="dbt-box">
+                    <div class="dbt-box-title">
+                     Guia de Solución de problemas
+                    </div>
+                    
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Datos de ejemplo
+    const symptomsData = {
+      ansiedad: {
+        id: "ansiedad",
+        nombre: "Ansiedad por recorte de tiempos",
+        ejemplo:
+          "El 71% de las personas en rol de dirección o dueñxs reporta ansiedad cuando el cliente recorta el tiempo de entrega y pide cambios grandes.",
+        causas: [
+          "Cambios de alcance aprobados tarde, sin ajustar tiempos.",
+          "Subestimación del tiempo real que toma el diseño.",
+          "Compromisos con el cliente sin consultar al equipo creativo.",
+        ],
+        soluciones: [
+          "Negociar de forma explícita qué se ajusta: tiempo, alcance o inversión.",
+          "Diseñar una política interna para cambios de último minuto (qué sí, qué no, con qué costo).",
+          "Involucrar al equipo en la estimación de tiempos antes de prometer fechas.",
+        ],
+        tieneDatos: true,
+      },
+      enojo: {
+        id: "enojo",
+        nombre: "Enojo por cambios constantes",
+        ejemplo:
+          "El 63% de diseñadores/as menciona enojo y frustración cuando un mismo entregable pasa por muchos cambios subjetivos de gusto.",
+        causas: [
+          "Brief poco claro o cambiante.",
+          "Varios tomadores de decisiones con criterios distintos.",
+          "No hay sesiones de alineación visual al inicio del proyecto.",
+        ],
+        soluciones: [
+          "Hacer una sesión corta de alineación visual (moodboard) antes de diseñar.",
+          "Definir quién decide qué, y en qué momento.",
+          "Limitar el número de rondas de cambios desde el inicio del proyecto.",
+        ],
+        tieneDatos: true,
+      },
+      impaciencia: {
+        id: "impaciencia",
+        nombre: "Impaciencia y sensación de carrera constante",
+        ejemplo:
+          "Algunas personas describen la sensación de ir siempre tarde, incluso cuando los plazos se cumplen.",
+        causas: [],
+        soluciones: [],
+        tieneDatos: false, // Aquí forzamos el escenario de "pocos datos"
+      },
+    };
+
+    const layerTop = document.getElementById("iceberg-top");
+    const layerMiddle = document.getElementById("iceberg-middle");
+    const layerBottom = document.getElementById("iceberg-bottom");
+
+    const panelEmpty = document.getElementById("panel-empty");
+    const panelContent = document.getElementById("panel-content");
+
+    const symptomNameEl = document.getElementById("symptom-name");
+    const symptomExampleEl = document.getElementById("symptom-example");
+    const btnSeeCauses = document.getElementById("btn-see-causes");
+    const btnSeeSolutions = document.getElementById("btn-see-solutions");
+    const causesSection = document.getElementById("causes-section");
+    const solutionsSection = document.getElementById("solutions-section");
+    const causesList = document.getElementById("causes-list");
+    const solutionsList = document.getElementById("solutions-list");
+    const noDataSection = document.getElementById("no-data-section");
+
+    let currentSymptom = null;
+
+    function clearHighlights() {
+      layerTop.classList.remove("highlight");
+      layerMiddle.classList.remove("highlight");
+      layerBottom.classList.remove("highlight");
+    }
+
+    function resetPanelState() {
+      // Estado inicial después de hacer clic en un síntoma
+      causesSection.classList.add("hidden");
+      solutionsSection.classList.add("hidden");
+      noDataSection.classList.add("hidden");
+      btnSeeSolutions.classList.add("hidden");
+    }
+
+    function loadSymptom(id) {
+      const data = symptomsData[id];
+      if (!data) return;
+
+      currentSymptom = data;
+      resetPanelState();
+      clearHighlights();
+
+      // Mostrar panel de contenido
+      panelEmpty.classList.add("hidden");
+      panelContent.classList.remove("hidden");
+
+      // Llenar datos básicos
+      symptomNameEl.textContent = data.nombre;
+      symptomExampleEl.textContent = data.ejemplo;
+
+      // Paso 1: solo síntoma → se resalta la punta
+      layerTop.classList.add("highlight");
+    }
+
+    function showCauses() {
+      if (!currentSymptom) return;
+      clearHighlights();
+
+      // Resaltar parte media
+      layerMiddle.classList.add("highlight");
+
+      // Llenar causas
+      causesList.innerHTML = "";
+      currentSymptom.causas.forEach((c) => {
+        const li = document.createElement("li");
+        li.textContent = c;
+        causesList.appendChild(li);
+      });
+
+      causesSection.classList.remove("hidden");
+
+      // Si hay datos de soluciones, mostramos botón "Ver soluciones"
+      if (currentSymptom.tieneDatos && currentSymptom.soluciones.length > 0) {
+        btnSeeSolutions.classList.remove("hidden");
+      } else {
+        btnSeeSolutions.classList.add("hidden");
+        // Si no hay datos, mostramos de una vez la sección de "no-data" como opción
+        noDataSection.classList.remove("hidden");
+      }
+    }
+
+    function showSolutions() {
+      if (!currentSymptom) return;
+      clearHighlights();
+
+      // Resaltar base del iceberg
+      layerBottom.classList.add("highlight");
+
+      // Limpiar mensajes alternos
+      noDataSection.classList.add("hidden");
+
+      // Llenar soluciones
+      solutionsList.innerHTML = "";
+      currentSymptom.soluciones.forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        solutionsList.appendChild(li);
+      });
+
+      solutionsSection.classList.remove("hidden");
+    }
+
+    // Eventos de los puntitos
+    document.querySelectorAll(".symptom-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const id = dot.dataset.symptomId;
+        loadSymptom(id);
+      });
+    });
+
+    // Eventos botones panel
+    btnSeeCauses.addEventListener("click", () => {
+      showCauses();
+    });
+
+    btnSeeSolutions.addEventListener("click", () => {
+      showSolutions();
+    });
+
+    // Cargamos uno por defecto (opcional)
+    // loadSymptom("ansiedad");
+  </script>
+</body>
+</html>

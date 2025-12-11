@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mapeo de crisis en proyectos de diseño</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fuente cálida -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f3ff;
+      --card-bg: #ffffff;
+      --accent: #8057ff;
+      --accent-soft: #e5ddff;
+      --danger-soft: #ffe5e5;
+      --text-main: #222222;
+      --text-soft: #555555;
+      --radius-lg: 18px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #f0ebff, var(--bg));
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      padding: 24px 16px 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px 32px 32px;
+      }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, #f3ecff 0, transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1, h2 {
+      margin: 0 0 8px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 8px;
+    }
+
+    .subtitle {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .info-box {
+      background: #f9f7ff;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      border: 1px solid #ece6ff;
+    }
+
+    .info-box strong {
+      color: var(--accent);
+    }
+
+    .warning-box {
+      background: var(--danger-soft);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #7a1e1e;
+      margin-bottom: 16px;
+    }
+
+    .step-indicator {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .helper {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid #dddcee;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fbfaff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(128, 87, 255, 0.15);
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      padding: 4px 0;
+    }
+
+    .option input {
+      margin-top: 2px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 12px 20px rgba(128, 87, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 26px rgba(128, 87, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #f1edff;
+      color: var(--accent);
+    }
+
+    .btn[disabled] {
+      opacity: 0.6;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .note-small {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #888;
+      text-align: center;
+    }
+
+    .map-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-inner">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Mapeo sensible de crisis creativas
+        </div>
+
+        <!-- STEP: INTRO -->
+        <section id="step-intro" class="step fade-in">
+          <h1>Mapeo de crisis en proyectos de diseño</h1>
+          <p class="subtitle">
+            Este formulario quiere escuchar cómo se viven las crisis de proyecto en agencias, estudios y equipos de diseño,
+            tanto desde el equipo creativo como desde liderazgos y jefaturas.
+          </p>
+
+          <div class="info-box">
+            <strong>Anonimato y cuidado</strong><br />
+            No se piden nombres de personas ni de empresas. Tus respuestas se usarán solo con fines académicos
+            y se mostrarán de forma agrupada dentro de una visualización tipo iceberg.  
+            Puedes saltarte cualquier pregunta que no quieras contestar.
+          </div>
+
+          <div class="warning-box">
+            Para cuidar a todas las partes, te pedimos evitar groserías, insultos o lenguaje ofensivo hacia personas específicas. 💜
+          </div>
+
+          <div class="form-group">
+            <label>¿Aceptas participar bajo estas condiciones?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="consent" value="yes" />
+                <span>Sí, acepto participar</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="consent" value="no" />
+                <span>Prefiero no participar</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" disabled>
+              ← Atrás
+            </button>
+            <button type="button" class="btn-primary btn" id="btn-intro-next">
+              Continuar →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP: CONTEXTO -->
+        <section id="step-context" class="step hidden">
+          <div class="step-indicator">Paso 1 de 3 · Contexto</div>
+          <h2>Sobre tu contexto laboral</h2>
+          <p class="subtitle">
+            No buscamos identificarte, solo entender desde qué lugar estás respondiendo.
+          </p>
+
+          <div class="form-group">
+            <label>¿Participas directamente en el proceso de diseño de proyectos creativos?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="participaDiseno" value="si" />
+                <span>Sí</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="participaDiseno" value="no" />
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿Cuál describe mejor tu rol actual?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="rol" value="junior" />
+                <span>Diseñador/a junior</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="rol" value="senior" />
+                <span>Diseñador/a senior</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="rol" value="direccion" />
+                <span>Dirección creativa / líder de proyecto</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="rol" value="duenio" />
+                <span>Dueñx / socio/a de agencia o estudio</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="rol" value="freelance" />
+                <span>Freelance que colabora con agencias/estudios</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="rol" value="otro" />
+                <span>Otro</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿En qué tipo de contexto trabajas principalmente?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="contexto" value="agencia" />
+                <span>Agencia creativa mediana / grande</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="contexto" value="boutique" />
+                <span>Estudio boutique pequeño</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="contexto" value="inhouse" />
+                <span>Departamento de diseño dentro de una empresa (in-house)</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="contexto" value="freelance" />
+                <span>Freelance independiente</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="contexto" value="otro" />
+                <span>Otro</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" data-prev="intro">
+              ← Atrás
+            </button>
+            <button type="button" class="btn-primary btn" id="btn-context-next">
+              Continuar →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP: EXPERIENCIA GLOBAL -->
+        <section id="step-experience" class="step hidden">
+          <div class="step-indicator">Paso 2 de 3 · Tu experiencia</div>
+          <h2>Tu experiencia con crisis de proyecto</h2>
+          <p class="subtitle">
+            Aquí nos enfocamos en cómo se han sentido los proyectos en el último año. Comparte solo lo que te nazca.
+          </p>
+
+          <div class="form-group">
+            <label>En el último año, ¿cómo ha sido tu experiencia con crisis de proyecto?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="nivelCrisis" value="varias" />
+                <span>He vivido varias crisis fuertes de proyecto</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="nivelCrisis" value="algunas" />
+                <span>He vivido alguna crisis puntual, pero no muchas</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="nivelCrisis" value="ninguna" />
+                <span>No he vivido crisis fuertes de proyecto</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" data-prev="context">
+              ← Atrás
+            </button>
+            <button type="button" class="btn-primary btn" id="btn-experience-next">
+              Continuar →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP: CAMINO A · CON CRISIS -->
+        <section id="step-crisisA" class="step hidden">
+          <div class="step-indicator">Paso 3 de 3 · Cuando un proyecto se atora</div>
+          <h2>Crisis de proyecto que recuerdes con claridad</h2>
+          <p class="subtitle">
+            Piensa en una crisis de proyecto que tengas muy presente. No necesitamos nombres, solo la vivencia.
+          </p>
+
+          <div class="form-group">
+            <label>¿En qué parte del proceso ocurrió principalmente esta crisis?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="brief" />
+                <span>Inicio / briefing</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="investigacion" />
+                <span>Investigación / conceptualización</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="desarrollo" />
+                <span>Desarrollo de propuestas</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="cambios" />
+                <span>Cambios del cliente</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="produccion" />
+                <span>Producción / implementación</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="entrega" />
+                <span>Entrega final</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="post" />
+                <span>Después de la entrega (soporte, cambios extra, etc.)</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="etapaCrisis" value="varias" />
+                <span>No estoy segurx / fue en varias etapas</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Muy brevemente, ¿qué fue lo que pasó en esa crisis?</label>
+            <p class="helper">
+              Evita nombres propios o datos que identifiquen personas o empresas. Puedes resumir en pocas líneas.
+            </p>
+            <textarea name="descripcionCrisis" placeholder="Por ejemplo: el cliente recortó el tiempo de entrega y pidió cambios grandes de último minuto..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>¿Qué fue lo que más te afectó personalmente en esa crisis?</label>
+            <div class="checkbox-group">
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="carga" />
+                <span>Carga de trabajo excesiva</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="claridad" />
+                <span>Falta de claridad en lo que se esperaba</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="cambiosCliente" />
+                <span>Cambios tardíos o constantes del cliente</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="plazos" />
+                <span>Plazos de entrega irreales</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="conflictos" />
+                <span>Conflictos dentro del equipo</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="faltaApoyo" />
+                <span>Falta de apoyo de liderazgos / jefatura</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="temor" />
+                <span>Temor a perder al cliente / el trabajo</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="dolorPersonal" value="otro" />
+                <span>Otra cosa</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿Cómo te sentiste principalmente en esa crisis?</label>
+            <div class="checkbox-group">
+              <label class="option">
+                <input type="checkbox" name="emociones" value="ansiedad" />
+                <span>Ansiedad</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="estres" />
+                <span>Estrés</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="frustracion" />
+                <span>Frustración</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="enojo" />
+                <span>Enojo</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="impotencia" />
+                <span>Impotencia</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="culpa" />
+                <span>Culpa</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="agotamiento" />
+                <span>Cansancio extremo / agotamiento</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="tristeza" />
+                <span>Tristeza</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="emociones" value="otra" />
+                <span>Otra emoción</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿Cómo afectó esta crisis al proyecto?</label>
+            <div class="checkbox-group">
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="retraso" />
+                <span>Se retrasó la entrega</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="retrabajos" />
+                <span>Hubo retrabajos significativos</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="calidad" />
+                <span>Bajó la calidad del resultado</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="relacion" />
+                <span>Se dañó la relación con el cliente</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="alcance" />
+                <span>Se recortó el alcance del proyecto</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="cancelacion" />
+                <span>El proyecto se canceló</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="poco" />
+                <span>No afectó mucho al resultado final</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="impactoProyecto" value="otro" />
+                <span>Otra cosa</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Si quieres, cuéntanos algo más sobre cómo viviste esta crisis. (Opcional)</label>
+            <textarea name="extraCrisis" placeholder="Por ejemplo: qué te ayudó, qué te faltó o qué te hubiera gustado que pasara..."></textarea>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" data-prev="experience">
+              ← Atrás
+            </button>
+            <button type="button" class="btn-primary btn" id="btn-crisisA-next">
+              Ir al cierre →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP: CAMINO B · POCAS CRISIS -->
+        <section id="step-crisisB" class="step hidden">
+          <div class="step-indicator">Paso 3 de 3 · Cuando el proyecto se siente más estable</div>
+          <h2>Cuando los proyectos no explotan (tanto)</h2>
+          <p class="subtitle">
+            Aquí queremos aprender de contextos donde las crisis fuertes no son tan frecuentes.
+          </p>
+
+          <div class="form-group">
+            <label>En general, ¿cómo describirías el nivel de crisis en tus proyectos?</label>
+            <div class="radio-group">
+              <label class="option">
+                <input type="radio" name="nivelEstabilidad" value="muyBajo" />
+                <span>Muy bajo</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="nivelEstabilidad" value="bajo" />
+                <span>Bajo</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="nivelEstabilidad" value="moderado" />
+                <span>Moderado, pero manejable</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>¿Qué crees que ayuda a que haya menos crisis fuertes o se manejen mejor?</label>
+            <div class="checkbox-group">
+              <label class="option">
+                <input type="checkbox" name="practicas" value="tiempos" />
+                <span>Tiempos de entrega más realistas</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="briefs" />
+                <span>Briefs claros desde el inicio</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="acuerdos" />
+                <span>Acuerdos de cambios y alcances definidos</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="comunicacion" />
+                <span>Comunicación constante dentro del equipo</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="liderazgo" />
+                <span>Liderazgos accesibles y abiertos al diálogo</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="decirNo" />
+                <span>Poder decir “no” o renegociar alcances</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="carga" />
+                <span>Carga de trabajo balanceada</span>
+              </label>
+              <label class="option">
+                <input type="checkbox" name="practicas" value="otra" />
+                <span>Otra cosa</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Si quieres, cuéntanos un ejemplo de una situación que pudo haberse vuelto una crisis, pero se manejó bien. (Opcional)</label>
+            <textarea name="ejemploPositivo" placeholder="Por ejemplo: cómo se habló con el cliente, cómo se reorganizó el equipo, etc."></textarea>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" data-prev="experience">
+              ← Atrás
+            </button>
+            <button type="button" class="btn-primary btn" id="btn-crisisB-next">
+              Ir al cierre →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP: CIERRE -->
+        <section id="step-closing" class="step hidden">
+          <div class="step-indicator">Cierre</div>
+          <h2>Gracias por ser parte del mapeo</h2>
+          <p class="subtitle">
+            Tus respuestas se integrarán a una visualización colectiva para mostrar cómo se viven las crisis (y las no crisis)
+            en proyectos de diseño.
+          </p>
+
+          <div class="info-box">
+            No se mostrará ninguna respuesta de forma individual. El análisis y la visualización se harán con la
+            información agrupada, para cuidar el anonimato de todas las personas involucradas.
+          </div>
+
+          <div class="form-group">
+            <label>Si te gustaría recibir en el futuro un resumen de los resultados, puedes dejar un correo. (Opcional)</label>
+            <input type="email" name="correo" placeholder="tu-correo@ejemplo.com" />
+            <p class="helper">
+              Tu correo no se vinculará directamente a tus respuestas. Se usará solo para compartir avances del proyecto.
+            </p>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-secondary btn" id="btn-closing-back">
+              ← Atrás
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-submit">
+              Enviar respuestas 💌
+            </button>
+          </div>
+
+          <p class="note-small" id="submit-message"></p>
+        </section>
+
+        <div class="footer-note">
+          Proyecto académico sobre bienestar emocional y procesos en el trabajo creativo.  
+          Gracias por sumar tu voz al mapa. 💜
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const steps = {
+      intro: document.getElementById("step-intro"),
+      context: document.getElementById("step-context"),
+      experience: document.getElementById("step-experience"),
+      crisisA: document.getElementById("step-crisisA"),
+      crisisB: document.getElementById("step-crisisB"),
+      closing: document.getElementById("step-closing"),
+    };
+
+    let currentBranch = null; // "A" o "B"
+
+    function showStep(stepId) {
+      Object.values(steps).forEach((el) => {
+        el.classList.add("hidden");
+      });
+      const target = steps[stepId];
+      if (target) {
+        target.classList.remove("hidden");
+        target.classList.add("fade-in");
+        setTimeout(() => target.classList.remove("fade-in"), 260);
+      }
+    }
+
+    // Intro -> Contexto
+    document.getElementById("btn-intro-next").addEventListener("click", () => {
+      const consent = document.querySelector('input[name="consent"]:checked');
+      if (!consent) {
+        alert("Por favor, indica si aceptas participar.");
+        return;
+      }
+      if (consent.value === "no") {
+        alert("Gracias por tu tiempo 💜");
+        return;
+      }
+      showStep("context");
+    });
+
+    // Contexto -> Experiencia
+    document.getElementById("btn-context-next").addEventListener("click", () => {
+      const participa = document.querySelector('input[name="participaDiseno"]:checked');
+      if (!participa) {
+        alert("Por favor, indica si participas directamente en el proceso de diseño.");
+        return;
+      }
+      if (participa.value === "no") {
+        alert("Este formulario está dirigido a personas que participan directamente en proyectos de diseño. Gracias por tu interés 💜");
+        return;
+      }
+      showStep("experience");
+    });
+
+    // Experiencia -> Rama A/B
+    document.getElementById("btn-experience-next").addEventListener("click", () => {
+      const nivel = document.querySelector('input[name="nivelCrisis"]:checked');
+      if (!nivel) {
+        alert("Por favor, elige la opción que más se acerque a tu experiencia.");
+        return;
+      }
+      if (nivel.value === "ninguna") {
+        currentBranch = "B";
+        showStep("crisisB");
+      } else {
+        currentBranch = "A";
+        showStep("crisisA");
+      }
+    });
+
+    // Crisis A -> Cierre
+    document.getElementById("btn-crisisA-next").addEventListener("click", () => {
+      showStep("closing");
+    });
+
+    // Crisis B -> Cierre
+    document.getElementById("btn-crisisB-next").addEventListener("click", () => {
+      showStep("closing");
+    });
+
+    // Botón atrás desde cierre
+    document.getElementById("btn-closing-back").addEventListener("click", () => {
+      if (currentBranch === "A") showStep("crisisA");
+      else if (currentBranch === "B") showStep("crisisB");
+      else showStep("experience");
+    });
+
+    // Botones genéricos "Atrás" con data-prev
+    document.querySelectorAll("button[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const prev = btn.getAttribute("data-prev");
+        showStep(prev);
+      });
+    });
+
+    // "Enviar" (simulación)
+    document.getElementById("btn-submit").addEventListener("click", () => {
+      const message = document.getElementById("submit-message");
+      message.innerHTML = `
+        Gracias por compartir tu experiencia. 💜<br/>
+        Tus respuestas están alimentando el mapeo colectivo de crisis en proyectos de diseño.<br/><br/>
+        <a href="iceberg.html" class="map-link">Ver el mapa en vivo →</a>
+      `;
+      document.getElementById("btn-submit").disabled = true;
+    });
+  </script>
+</body>
+</html>
